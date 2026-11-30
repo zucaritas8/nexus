@@ -7,13 +7,15 @@
 
 > Las secciones están agrupadas por proyecto: primero NEXUS (sus tres misiones) y luego Pasanaku Digital (sus tres misiones). La revisión de código y scripts es estática; no se conectó a las bases ni se ejecutaron pruebas funcionales en el servidor.
 
+> **Repositorio NEXUS informado:** [github.com/zucaritas8/nexus](https://github.com/zucaritas8/nexus). En el repositorio público revisado se observó `MisionUno`, pero no el proyecto Windows Forms ni el script SQL `NexusDB`. Por eso, los fragmentos 1–3 de la Misión 01 describen el código de `MisionUno`, mientras que las conclusiones de Windows Forms y SQL, las matrices de la Misión 02 y la propuesta de base de datos de la Misión 03 se basan en `nexus.zip` y `script.sql` proporcionados aparte. Si el informe se sube a GitHub, conviene agregar esos archivos al repositorio o conservar esta aclaración de fuentes.
+
 # PARTE I — NEXUS
 
 ## MISIÓN 01 — Technical Assessment
 
 ### Contexto del proyecto
 
-El ZIP de NEXUS contiene dos proyectos independientes que no aparecen conectados entre sí:
+El repositorio público contiene el proyecto `MisionUno`; el ZIP de NEXUS proporcionado aparte contiene además el proyecto `Nexuss` de Windows Forms. En los archivos revisados, ambos proyectos no aparecen conectados entre sí:
 
 - **MisionUno:** videojuego como aplicación de consola. La lógica principal está en `MisionUno/Program.cs`.
 - **Nexuss:** aplicación Windows Forms con un formulario de inicio. El formulario no inicia el juego de consola.
@@ -128,6 +130,8 @@ El juego de consola demuestra lógica de control, colecciones y POO. Windows For
 ## MISIÓN 02 — Database Assessment
 
 ### Tablas identificadas
+
+**Fuente:** `script.sql` entregado por separado; estas tablas no aparecen en el repositorio GitHub revisado.
 
 `Realidad`, `Jugador`, `Partida`, `PartidaCriatura`, `PartidaAnomalia` y `Criatura`. El script incluye también la vista `vw_JugadorResumen` y procedimientos almacenados.
 
@@ -330,4 +334,8 @@ La revisión confirma estas rutas en el código, pero no ejecutó llamadas ni va
 | Pasanaku Digital | Ubuntu 24.04; Nginx; .NET 10; SQL Server 2025 Express; `PasanakuDB` | 4 vCPU / 8 GB RAM / 80 GB | Navegador por HTTPS; API a SQL por interfaz local o red privada |
 
 **Solicitud:** asignar estos recursos únicamente como entorno de laboratorio, sujeto a disponibilidad del clúster Proxmox y autorización del docente. Después del piloto, ajustar según consumo real.
+
+
+
+
 
