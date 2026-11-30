@@ -319,23 +319,3 @@ La revisión confirma estas rutas en el código, pero no ejecutó llamadas ni va
 5. **Conexión:** los usuarios entran con un navegador a una dirección HTTPS del aula. Nginx entrega la web y reenvía solicitudes API a ASP.NET Core. La API se conecta a SQL por interfaz local/red privada; no publicar el puerto SQL 1433 a usuarios. Cambiar la URL del frontend que hoy apunta a `https://localhost:7056/api` por la URL del servidor. Restringir SSH a administración.
 6. **Justificación:** una VM aloja sistema operativo, proxy/web, API y base de datos, por eso necesita más memoria y CPU que NEXUS. 4 vCPU y 8 GB permiten atender sesiones de aula de baja concurrencia; 80 GB cubren sistema, paquetes, base, logs y respaldos iniciales.
 
-### Configuración para el piloto
-
-- Guardar la cadena de conexión y la clave JWT fuera de archivos versionados; cargarlas desde secretos o variables de entorno aprobadas por el docente.
-- Usar HTTPS con certificado del entorno de laboratorio.
-- Permitir al público del aula solo HTTPS (443); limitar SSH a administración y SQL 1433 a la conexión local/privada.
-- Programar respaldos diarios y comprobar una restauración. Los snapshots de Proxmox no reemplazan respaldos de SQL.
-
-# RESUMEN DE SOLICITUDES PARA EL DOCENTE
-
-| Proyecto | Sistema/servicios | Recursos | Conectividad |
-|---|---|---|---|
-| NEXUS | Windows Server 2025; SQL Server 2025 Express; `NexusDB` | 2 vCPU / 4 GB RAM / 40 GB | La base puede alojarse; falta integrar el juego para que guarde y continúe partidas |
-| Pasanaku Digital | Ubuntu 24.04; Nginx; .NET 10; SQL Server 2025 Express; `PasanakuDB` | 4 vCPU / 8 GB RAM / 80 GB | Navegador por HTTPS; API a SQL por interfaz local o red privada |
-
-**Solicitud:** asignar estos recursos únicamente como entorno de laboratorio, sujeto a disponibilidad del clúster Proxmox y autorización del docente. Después del piloto, ajustar según consumo real.
-
-
-
-
-
