@@ -1,4 +1,4 @@
 <Solution>
+  <Project Path="../../../Downloads/PruebaNexus_v10/PruebaNexus/PruebaNexus/NEXUSS.csproj" Id="0143f4d0-f4e8-45dc-b4d8-9b2c199ee513" />
   <Project Path="MisionUno/Nexus.csproj" />
-  <Project Path="Nexuss/Nexuss.csproj" Id="e5bd51bb-49d7-498d-af2b-830d6ef92d12" />
 </Solution>
