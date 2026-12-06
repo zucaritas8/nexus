@@ -1,0 +1,47 @@
+RECURSOS DE NEXUS
+=================
+
+SPRITE SHEETS (ya incluidos y enlazados en Resources.resx; son TUS hojas, reempaquetadas en cuadrículas limpias)
+  sprites_caballero2.png -> caballero2        (caballero nuevo: caminar, ataques, besito/saludo en reposo, muerte)
+  sprites_bandido.png    -> bandido           sprites_lobo.png        -> lobo
+  sprites_centauro.png   -> centauro          sprites_centauro_jefe.png -> centauroJefe
+  sprites_hada.png       -> hada
+  sprites_arana.png -> arana        sprites_troll.png -> troll       sprites_minotauro.png -> minotauro
+  sprites_minotauro_jefe.png -> minotauroJefe
+  sprites_druida.png -> druida      sprites_espectro.png -> espectro  sprites_sirena.png -> sirena
+  sprites_reina.png -> reina
+  sprites_grifo.png -> grifo        sprites_gigante.png -> gigante    sprites_dragon.png -> dragon
+  sprites_dragon_jefe.png -> dragonJefe
+  (Las filas de cada hoja están documentadas en SpriteGrid.cs y SpriteData.cs.)
+
+IMÁGENES OPCIONALES QUE PUEDES AÑADIR (si no existen, el juego recorta el sprite y funciona igual)
+  Para añadirlas: Propiedades > Recursos > Agregar recurso existente, y que el NOMBRE del recurso sea exactamente:
+
+  Retratos de diálogo (cuadrados, ~300x300):
+    RetratoCaballero  RetratoHada  RetratoNexus (narrador)
+    RetratoKaelthor  RetratoGorThak  RetratoNyxara  RetratoIgnarax
+
+  Bestiario (una por criatura, PNG transparente ~400x400):
+    Bestiario_Bandido  Bestiario_Lobo  Bestiario_Centauro  Bestiario_Kaelthor
+    Bestiario_Arana  Bestiario_Troll  Bestiario_Minotauro  Bestiario_GorThak
+    Bestiario_Druida  Bestiario_Espectro  Bestiario_Sirena  Bestiario_Nyxara
+    Bestiario_Grifo  Bestiario_Gigante  Bestiario_Dragon  Bestiario_Ignarax
+
+EL MUNDO (árboles, ríos, lava, puentes, laberinto, portales, efectos, cinemáticas) NO usa imágenes: se dibuja por código.
+
+GUARDADO DE PROGRESO (NO necesitas SQL Server para publicar el juego)
+  · Sin SQL Server: el progreso (caballeros, nivel, fragmentos, bestiario, récords de caza) se guarda AUTOMÁTICAMENTE en
+    %AppData%\Nexus\progreso.dat (uno por usuario de Windows, con copia de respaldo progreso.dat.bak). Funciona en cualquier PC.
+  · Con SQL Server (opcional): si el equipo tiene LocalDB/Express, usa la base NexusDB (se crea sola; ver BaseDeDatos.sql).
+    Para otro servidor crea "conexion.txt" junto al .exe con una línea: Server=.\SQLEXPRESS;Integrated Security=true;
+    Para forzar siempre el archivo local (sin intentar SQL) escribe solo la palabra  local  en conexion.txt.
+  · Los datos del archivo local no se pasan solos a SQL Server (son dos almacenes distintos).
+
+CONTROLES
+  WASD/flechas mover · J o Espacio atacar · Shift esquivar · E interactuar · C capturar criatura debilitada · Esc menú
+
+SONIDO
+  Toda la música (menú, 4 niveles, jefes, cinemáticas) y los efectos se sintetizan por código la primera vez que abres el
+  juego (unos segundos, en segundo plano) y se guardan en %TEMP%\NexusAudio_v1 para arrancar rápido después.
+  Dentro del juego todo suena desde memoria con un mezclador propio (hilo aparte): la música se repite sin cortes, cambia
+  de pista con fundido y los efectos se mezclan encima. Para regenerar el audio borra esa carpeta. Tecla M = silenciar.
